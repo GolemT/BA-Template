@@ -29,14 +29,14 @@
   c
 }
 
-/// Get a basic word count from a string. 
+/// Get a basic word count from a string.
 ///
 /// Returns a dictionary with keys:
 /// - `characters`: Number of non-whitespace characters.
 /// - `words`: Number of words, defined by `regex("\b[\w'’]+\b")`.
 /// - `sentences`: Number of sentences, defined by `regex("\w+\s*[.?!]")`.
 ///
-/// - string (string): 
+/// - string (string):
 /// -> dictionary
 #let string-word-count(string) = (
   characters: string.replace(regex("\s+"), "").clusters().len(),
@@ -45,17 +45,17 @@
 )
 
 /// Simplify an array of content by concatenating adjacent text elements.
-/// 
+///
 /// Doesn't preserve content exactly; `smartquote`s are replaced with `'` or
 /// `"`. This is used on `sequence` elements because it improves word counts for
 /// cases like "Digby's", which should count as one word.
 ///
 /// For example, the content #rect[Qu'est-ce *que* c'est !?] is structured as:
-/// 
+///
 /// #[Qu'est-ce *que* c'est !?].children
-/// 
+///
 /// This function simplifies this to:
-/// 
+///
 /// #wordometer.concat-adjacent-text([Qu'est-ce *que* c'est !?].children)
 ///
 /// - children (array): Array of content to simplify.
@@ -65,23 +65,19 @@
 
   let as-text(el) = {
     let fn = repr(el.func())
-    if fn == "text" { el.text }
-    else if fn == "space" { " " }
-    else if fn in "linebreak" { "\n" }
-    else if fn in "parbreak" { "\n\n" }
-    else if fn in "pagebreak" { "\n\n\n\n" }
-    else if fn == "smartquote" {
+    if fn == "text" { el.text } else if fn == "space" { " " } else if fn in "linebreak" { "\n" } else if (
+      fn in "parbreak"
+    ) { "\n\n" } else if fn in "pagebreak" { "\n\n\n\n" } else if fn == "smartquote" {
       if el.double { "\"" } else { "'" }
     }
   }
 
   let last-text = as-text(squashed.at(-1))
   for child in children.slice(1) {
-
     // don't squash labelled sequences. the label should be
     // preserved because it might be used to exclude elements
     let has-label = child.at("label", default: none) != none
-    if has-label { 
+    if has-label {
       squashed.push(child)
       last-text = none
       continue
@@ -137,9 +133,9 @@
 
 #let interpret-exclude-patterns(exclude) = {
   exclude.map(element-fn => {
-    if type(element-fn) in (str, label, dictionary) { element-fn }
-    else if type(element-fn) == function { repr(element-fn) }
-    else if type(element-fn) == selector {
+    if type(element-fn) in (str, label, dictionary) { element-fn } else if type(element-fn) == function {
+      repr(element-fn)
+    } else if type(element-fn) == selector {
       parse-basic-where-selector(element-fn)
     } else {
       panic("Exclude patterns must be element functions, strings, or labels; got:", element-fn)
@@ -170,12 +166,12 @@
 ///  To exclude figures, but include figure captions, pass the name
 ///  `"figure-body"` (which is not a real element). To include figure bodies,
 ///  but exclude their captions, pass the name `"caption"`.
-// 
+//
 #let map-tree(f, content, exclude: IGNORED_ELEMENTS) = {
   if content == none { return none }
   let exclude = interpret-exclude-patterns(exclude)
   let map-subtree = map-tree.with(f, exclude: exclude)
-  
+
   let fn = repr(content.func())
   let fields = content.fields().keys()
 
@@ -202,28 +198,25 @@
       children = concat-adjacent-text(children)
     }
 
-    children
-      .map(map-subtree)
-      .filter(x => x != none)
+    children.map(map-subtree).filter(x => x != none)
   } else if fn == "figure" {
     (
       if "figure-body" not in exclude { map-subtree(content.body) },
       if "caption" in content.fields() { map-subtree(content.caption) },
-    )
-      .filter(x => x != none)
+    ).filter(x => x != none)
   } else if fn == "styled" {
     map-subtree(content.child)
   } else if fn == "cite" {
     // Special handling for cite function
     // Since a citation is typically one "word" in the context of academic writing
     // We'll count it as one word
-    f("w ")  // Count as one word by returning a space
+    f("w ") // Count as one word by returning a space
   } else if fn == "ref" {
     // Similar handling for reference function
-    f("w")  // Count as one word
+    f("w") // Count as one word
   } else if fn == "context" {
     // For context function, also count as one word
-    f("w")  // Count as one word
+    f("w") // Count as one word
   } else if fn in ("acr", "acrl", "acrs", "acrf", "acrpl", "acrlpl", "acrspl", "acrfpl") {
     // Custom handling for acronym functions
     // Get the acronym text from the first parameter
@@ -235,17 +228,17 @@
     } else if "element" in fields {
       acr_text = content.element
     }
-    
+
     // Check the plural flag
     let is_plural = content.at("plural", default: false)
-    
+
     // Get the full text based on the function type and context
     if fn == "acrf" or fn == "acrfpl" {
       // These display full form (acronym + full text)
       // We need to access the acronym dictionary
       let full_text = ""
-        // Try to simulate what the function would output for word counting
-        // This is approximate since we can't fully reproduce the function's behavior
+      // Try to simulate what the function would output for word counting
+      // This is approximate since we can't fully reproduce the function's behavior
       if is_plural {
         full_text = acr_text + "s (full form plural)"
       } else {
@@ -283,13 +276,11 @@
     for key in fields {
       let value = content.at(key)
       if type(value) == str {
-        if result == none { result = f(value) }
-        else { result += f(value) }
+        if result == none { result = f(value) } else { result += f(value) }
       } else if type(value) == content {
         let subtree_result = map-subtree(value)
         if subtree_result != none {
-          if result == none { result = subtree_result }
-          else { result += subtree_result }
+          if result == none { result = subtree_result } else { result += subtree_result }
         }
       }
     }
@@ -347,10 +338,7 @@
   assert(method in options, message: "Unknown choice " + repr(method) + ". Options are " + repr(options) + ".")
 
   if method == "bubble" {
-    (map-tree(counter, content, exclude: exclude),)
-      .filter(x => x != none)
-      .flatten()
-      .fold(counter(""), dictionary-sum)
+    (map-tree(counter, content, exclude: exclude),).filter(x => x != none).flatten().fold(counter(""), dictionary-sum)
   } else if method == "stringify" {
     counter(extract-text(content, exclude: exclude))
   }
@@ -358,7 +346,7 @@
 
 /// Simultaneously take a word count of some content and insert it into that
 /// content.
-/// 
+///
 /// It works by first passing in some dummy results to `fn`, performing a word
 /// count on the content returned, and finally returning the result of passing
 /// the word count retults to `fn`. This happens once --- it doesn't keep
@@ -413,14 +401,14 @@
 }
 
 /// Perform a word count on content.
-/// 
+///
 /// Master function which accepts content (calling `word-count-global()`) or a
 /// callback function (calling `word-count-callback()`).
-/// 
+///
 /// - arg (content, fn):
 ///   Can be:
 ///   #set raw(lang: "typ")
-///   - `content`: A word count is performed for the content and the results are 
+///   - `content`: A word count is performed for the content and the results are
 ///     accessible through `#total-words` and `#total-characters`. This uses a
 ///     global state, so should only be used once in a document (e.g., via a
 ///     document show rule: `#show: word-count`).

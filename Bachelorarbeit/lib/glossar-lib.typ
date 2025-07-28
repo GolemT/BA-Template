@@ -9,12 +9,13 @@
 
 // Display acronym. Expands it if used for the first time
 #let gls(element, link: true) = {
-  display("glossary", glossary-state, element, element, link: link)
+  context {
+    display("glossary", glossary-state, element, element, link: link)
+  }
 }
 
 // Print an index of all the acronyms and their definitions.
 #let print-glossary(glossary-spacing) = {
-
   context {
     let glossary = glossary-state.get()
     let glossary-keys = glossary.keys()

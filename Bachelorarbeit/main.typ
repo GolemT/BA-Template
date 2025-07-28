@@ -5,7 +5,6 @@
 
 #show: project.with(
   // Folgende Einstellungen einkommentieren und anpassen wenn benötigt.
-
   title: "",
   author: "",
   keywords: ("PDF", "Bachelorarbeit"),
@@ -13,9 +12,9 @@
   studiengruppe: "",
   matrikelnummer: "",
   kontaktdaten: (
-    (""),
-    (""),
-    ("")
+    "",
+    "",
+    "",
   ),
   akademischerGutachter: "",
   betrieblicherGutachter: "",
@@ -26,7 +25,7 @@
   codeverzeichnis: false,
   abkürzungsverzeichnis: true,
   glossar: true,
-  literaturverzeichnis: true,  
+  literaturverzeichnis: true,
 )
 
 // Hier wird die wirkliche Ausarbeitung geschrieben
@@ -43,17 +42,15 @@
 
 #figure(
   image("images/BA_Logo.jpg", width: 100pt),
-  caption: "Logo der Berufsakademie Rhein-Main"
+  caption: "Logo der Berufsakademie Rhein-Main",
 )<Logo> //Hiermit wird ein aufrufbarer Link erstellt
 
 #figure(
-  table(columns: 2fr, row-gutter: 1)[Das ist eine Tabelle], 
-  caption: "Tabellenbeispiel"
+  table(columns: 2fr, row-gutter: 1)[Das ist eine Tabelle],
+  caption: "Tabellenbeispiel",
 )<tabelle> //Hiermit wird ein aufrufbarer Link erstellt
 
-#figure(
-  caption: "Beispiel für Code",
-  sourcecode(
+#figure(caption: "Beispiel für Code", sourcecode(
   ```ts
     const ReactComponent = () => {
       return (
@@ -64,9 +61,8 @@
     };
 
     export default ReactComponent;
-  ```
-  )
-)<code>
+  ```,
+))<code>
 
 === Contributions <Contribution>
 

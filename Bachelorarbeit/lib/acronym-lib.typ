@@ -1,4 +1,4 @@
-#import "shared-lib.typ" : display, display-link, is-in-dict
+#import "shared-lib.typ": display, display-link, is-in-dict
 #import "../acronyms.typ": Acronyms
 
 #let prefix = "acronym-state-"
@@ -36,7 +36,11 @@
         }
       } else if type(defs) == array {
         if defs.len() == 0 {
-          panic("No definitions found for acronym " + acr + ". Make sure it is defined in the dictionary passed to #init-acronyms(dict)")
+          panic(
+            "No definitions found for acronym "
+              + acr
+              + ". Make sure it is defined in the dictionary passed to #init-acronyms(dict)",
+          )
         }
         if plural {
           if defs.len() == 1 {
@@ -98,7 +102,6 @@
 }
 
 #let print-acronyms(acronym-spacing) = {
-
   context {
     let acronyms = acros.get()
     let acronym-keys = acronyms.keys()
