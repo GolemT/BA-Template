@@ -1,85 +1,242 @@
-# BA-Template
+# clean-barm
 
-Dieses GIT Repository enthält das [Typst](https://typst.app/) Template für die Ausarbeitungen an der [Berufsakademie Rhein-Main](https://studenten.ba-rm.de/).
+Dieses git Repository enthält das [Typst](https://typst.app/) Template für die Ausarbeitungen an der [Berufsakademie Rhein-Main](https://studenten.ba-rm.de/).
+Das ursprüngliche Template wurde von [GolemT](https://github.com/GolemT/ba-template) erstellt.
 
-## Aufteilung
-
-Das Repository ist in 4 Teile aufgeteilt. Der Grund dafür sind die Vorlagen der BA, welche verschiedene Titelblätter hat.
+Das Repository enthält derzeit Templates für die folgenden Dokumente:
+- Paper (Wissenschaftliches Arbeiten)
+- TPT III
+- Exposé
+- Bachelor Thesis
 
 ## Setup
 
-Um ein Typst Projekt mit dem Template aufzusetzten müssen die Dateien des Projektes in ein Typst Projekt hochgeladen werden. Derzeit ist das Template nicht über Typst direkt verfügbar.
+Das Template mittels `typst init @preview/clean-barm` nutzbar.
 
-### Das Repository clonen
+Für lokale Setups und zur Weiterentwicklung
+- Linux: `${XDG_DATA_HOME:-~/.local/share}/typst/packages/local/clean-barm/1.1.0`
+- MacOS: `~/Library/Application Support/typst/packages/local/clean-barm/1.1.0`
+- Windows: `%APPDATA%\typst\packages\local\clean-barm\1.1.0`
 
-Entweder mit git:
+geklont und mittels `typst init @local/clean-barm:1.1.0` initialisiert werden
 
-```bash
-git clone https://github.com/GolemT/BA-Template.git
-```
+Alternativ dazu kann natürlich auch einfach das Repository an einen Ort der Wahl geklont oder von [als zip](https://github.com/GolemT/ba-template/archive/main.zip) heruntergeladen und extrahiert werden.
 
-Oder manuell durch das herunterladen der ZIP auf [Github](https://github.com/GolemT/BA-Template):
+Bei der lokalen Nutzung mittels `typst` erfolgt die Kompilierung weiterhin mittels `typst w main.typ`.
 
-![alt text](assets/image.png)
+Die in der main.typ hinterlegten Assets nutzen `prequery`, um die Assets nicht im Paket selbst hinterlegen zu müssen (was an der Lizenz scheitern würde). 
+Entweder kann das Tool installiert werden, um mittels `prequery main.typ` die benötigten Ressourcen automatisch zu pullen, oder manuell die Bilder heruntergeladen und abgelegt werden.
+*Infolge dieses Aufbaus kompiliert das erzeugte Template nicht automatisch!* Eine Fallback Option mit Erklärung ist deshalb ganz oben im Dokument hinterlegt.
 
 ### Neues Projekt in Typst anlegen
 
 ### Projektfiles auswählen
 
-Für alle normale Semianrarbeiten der BA reicht das Template "Wissenschaftliches Arbeiten". Für Bacherlorarbeiten, Expose oder TPT III sollten die anderen Templates genutzt werden.
+Für alle normale Semianrarbeiten der BA reicht das Template "Paper". Für Bacherlorarbeiten, Expose oder TPT III sollten die anderen Templates genutzt werden.
 
 ### Projektfiles hochladen
 
-Alle Dateien im Ordner des Templates müssen hochgeladen werden. Dazu kann man im Typst Projekt über den "Hochladen" Knopf alle Dateien im Explorer auswählen.
+Solange das Paket noch nicht veröffentlicht wurde müssen alle Dateien im Ordner des Templates hochgeladen werden. Dazu kann man im Typst Projekt über den "Hochladen" Knopf alle Dateien im Explorer auswählen.
 
-### Main.typ ersetzen
-
-Die main.typ welche mit der Erstellung eines neuen Projekts kommt kann gelöscht werden. Die FIles haben eine eigene main.typ welche das Template importiert und die benötigten settings bereits vorkonfiguriert hat.
+Sobald die Veröffentlichung abgeschlossen ist kann auch in der Web-App das Template instanziiert werden.
 
 ## Schreiben in Typst
 
 ### Setzen der Hauptattribute
 
-Jede Main.typ fängt mit einem definitionsblock des templates an. In diesem können Titel, authoren, abgabedatum, modul, Bild des Deckblatts definiert werden. Zudem kann hier durch einen Bool wert gesetzt werden, ob bestimmte Blöcke im PDF generiert werden sollen. So kann man z.B. das Codeverzeichnis ausblenden wenn man keinen Code in seiner Arbeit hat. Hier eine Übersicht der Attribute:
+Jede main.typ fängt mit einem Definitionsblock des Templates an. In diesem können Titel, Authoren, Abgabedatum, Modul, Bild des Deckblatts definiert werden. Zudem kann hier durch einen Bool wert gesetzt werden, ob bestimmte Blöcke im PDF generiert werden sollen. So kann man z.B. das Codeverzeichnis ausblenden wenn man keinen Code in seiner Arbeit hat. Hier eine Übersicht der Attribute:
 
-```
-#show: project.with(
-  // Folgende Einstellungen einkommentieren und anpassen wenn benötigt.
+<details>
+  <summary>Thesis</summary>
+   
+  ```typst
+  #show: Thesis.with(
+    //language: "de", // Standard
+    title: "Titel der Arbeit",
+    author: "Max Mustermann",
+    keywords: ("Thesis", "Bachelor", "..."),
+    description: "Thesis über xyz",
+    degreeProgram: "Angewandte Informatik",
+    studyGroup: "AI-WS23_III",
+    studentId: "1234567",
+    contactDetails: (
+      "Musterstraße 1",
+      "12345 Musterstadt",
+      "max.mustermann@email.com",
+    ),
+    academicReviewer: "Alice",
+    companyReviewer: "Bob",
+    submissionDate: "10.06.2026",
+    universityLogo: image("../images/BA_Logo.jpg", width: auto),
+    companyLogo: image("../images/DB_Logo.png", height: 3fr),
+    showListOfFigures: true,
+    showListOfTables: true,
+    showListOfCode: true,
+    acronyms: (:), // leeres Dictionary
+    appendix: none,
+    glossary: (:), // leeres Dictionary
+    bibliography: none,
+    //restrictionNotice: "" // hat internen Standardtext
+    //foreword: "",
+    //genderingNote: "", // hat internen Standardtext
+  )
+  ```
+</details>
 
-  // title: "",
-  authors: (
-    (name: "", Matrikelnummer: ""), 
-    (name: "", Matrikelnummer: ""),
-    (name: "", Matrikelnummer: ""),
-    (name: "" Matrikelnummer: ""),
-    (name: "", Matrikelnummer: "")
-  ),
-  // date: "01.01.2024",
-  // logo: image("images/BA_Logo.jpg", width: auto),
-  // modul: [Theorie-Praxis-Anwendung II],
-  // sperrvermerk: false,
-  // vorwort: false,
-  // genderhinweis: true,
-  // abbildungsverzeichnis: true,
-  // tabellenverzeichnis: true,
-  // codeverzeichnis: true
-  // abkürzungsverzeichnis: true,
-  // glossar: true,
-  // literaturverzeichnis: true,
-  
-  // Texte
-  // sperrvermerkText: [],
-  // vorwortText: [],
-  // genderhinweisText: [],
-  
-)
-```
+<details>
+  <summary>Exposé</summary>
+
+  ```typst
+  #show: Expose.with(
+    title: "Titel der Arbeit",
+    author: "Max Mustermann",
+    studyGroup: "AI-WS23_III",
+    studentId: "123456",
+    contactDetails: (
+      "Musterstraße 1",
+      "12345 Musterstadt",
+      "max.mustermann@email.com",
+    ),
+    keywords: ("PDF", "Ausarbeitung"),
+    dateOfColloquium: "03.12.2025"
+    submissionDate: "27.11.2025",
+    academicReviewer: "Alice",
+    companyReviewer: "Bob",
+    universityLogo: logo(width: auto),
+    //modul: [Theorie-Praxis-Anwendung II],
+    showListOfFigures: true,
+    showListOfTables: true,
+    showListOfCode: true,
+    acronyms: (
+      API: "Application Programming Interface",
+      HTML: "Hypertext Markup Language",
+    ),
+    appendix: include "./anhang.typ",
+    glossary: (
+      (key: "API", short: "Application Programming Interface"),
+      (key: "Typst", short: "Eine Markup-Sprache für die Dokumentenerstellung"),
+    ),
+    bibliography: bibliography(
+      title: none,
+      "refs.bib",
+    ),
+    //restrictionNotice: "" // hat internen Standardtext
+    //foreword: "",
+    //genderingNote: "", // hat internen Standardtext
+  )
+  ```
+</details>
+
+<details>
+  <summary>TPT</summary>
+
+  ```typst
+  #show: TPT.with(
+    title: "Titel der Arbeit",
+    authors: (
+      (name: "Max Mustermann", studentId: "1234567"),
+    )
+    studyGroup: "AI-WS23_III",
+    keywords: ("PDF", "Ausarbeitung"),
+    description: "",
+    date: "01.01.2024",
+    universityLogo: logo(width: auto),
+    modul: [Theorie-Praxis-Anwendung II],
+    preThesis: false, // only for TPT3
+    showListOfFigures: true,
+    showListOfTables: true,
+    showListOfCode: true,
+    acronyms: (
+      API: "Application Programming Interface",
+      HTML: "Hypertext Markup Language",
+    ), 
+    appendix: include "./anhang.typ",
+    glossary: (
+      "API": "Application Programming Interface",
+      "Typst": "Eine Markup-Sprache für die Dokumentenerstellung",
+    ),
+    bibliography: bibliography(
+      title: none,
+      "refs.bib",
+    ),
+    //restrictionNotice: "" // hat internen Standardtext
+    //foreword: "",
+    //genderingNote: "", // hat internen Standardtext
+  )
+  ```
+</details>
+
+<details>
+  <summary>Paper</summary>
+
+  ```typst
+  #show: Paper.with(
+    title: "Titel der Arbeit",
+    authors: (
+      (name: "Max Mustermann", studentId: "1234567"),
+    )
+    studyGroup: "AI-WS23_III",
+    keywords: ("PDF", "Ausarbeitung"),
+    description: "",
+    date: "01.01.2024",
+    universityLogo: logo(width: auto),
+    modul: [Theorie-Praxis-Anwendung II],
+    preThesis: false, // only for TPT3
+    showListOfFigures: true,
+    showListOfTables: true,
+    showListOfCode: true,
+    acronyms: (
+      API: "Application Programming Interface",
+      HTML: "Hypertext Markup Language",
+    ), 
+    appendix: include "./anhang.typ",
+    glossary: (
+      "API": "Application Programming Interface",
+      "Typst": "Eine Markup-Sprache für die Dokumentenerstellung",
+    ),
+    bibliography: bibliography(
+      title: none,
+      "refs.bib",
+    ),
+    //restrictionNotice: "" // hat internen Standardtext
+    //foreword: "",
+    //genderingNote: "", // hat internen Standardtext
+  )
+  ```
+
+</details>
+
+Sollte die Liste mit Akronymen oder das Glossar zu groß werden, kann auch auch im Stil des Anhangs ein separates Dokument angelegt und die entsprechenden Einträge ausgelagert werden:
+
+<details>
+  <summary>main.typ + acronyms.typ</summary>
+
+  acronyms.typ:
+
+  ```typst
+  #let Acronyms = (
+    API: "Application Programming Interface",
+    HTML: "Hypertext Markup Language",
+  )
+  ```
+
+  main.typ 
+
+  ```typst 
+  #import "acronyms.typ": Acronyms
+  #show Thesis.show(
+    ...
+    acronyms: Acronyms,
+    ...
+  ```
+</details>
+
 
 ### Markdown ähnlich
 
 Schreiben in Typst hat viele ähnlichkeiten mit Markdown und unterscheidet sich nur im Syntax. Für alle groben Textformatierungen oder SChreibstyle kann enweder die obere Leiste genutzt werden oder der Typst Syntax, welche in der [Dokumentation](https://typst.app/docs) beschrieben wird. Im allgemeinen wird empfohlen bei Fragen erst in der Doku nachzuschauen und im Anschluss in Foren wie dem [Typst Reddit](https://www.reddit.com/r/typst/) oder dem [Typst Forum](https://forum.typst.app/) nach Hilfe zu fragen. Die Main.typ die mit jeder Template mitkommt zeigt ein paar Grundfunktionen:
 
-```typst
+``````typst
 = Introduction
 
 #include "/texts/subtext.typ"
@@ -143,7 +300,7 @@ Hier ist ein Zitat @nissen_softwareagenten_2006.
 #cite(<nissen_softwareagenten_2006>, form: "prose")) zitiert etwas im laufenden Text.
 
 Hier ist ein zitat mit Link auf die Fußnote #footnote()[#cite(<nissen_softwareagenten_2006>)]
-```
+``````
 
 Diese Beispiele zeigen Grundlegenden Syntax in Typst. Überschriften werden wir in Markdown mit Symbolen angeführt, allerdings benutzt Typst =
 
@@ -219,11 +376,11 @@ Figures umschließen Bilder, Tabellen und Code Snippets. Sie werden gebraucht um
 )
 ```
 
-Content beschreibt hier Bilder, Tabellen oder Code. Inhalt welcher nicht den drei genannten Arten entspricht wird als Bild verstanden und somit ebenfalls gepflegt.
+Content beschreibt hier Bilder, Tabellen oder Code. Inhalt, welcher nicht den drei genannten Arten entspricht, wird als Bild verstanden und somit ebenfalls gepflegt.
 
 Hier finden sich Beispiele für die 3 Arten von Figure:
 
-```
+```typst
 #figure(
   image("images/BA_Logo.jpg", width: 100pt),
   caption: "Logo der Berufsakademie Rhein-Main"
@@ -277,4 +434,4 @@ Falls die Formatierung des Templates erweitert werden soll (durch leerzeilen ode
 
 ## Weitere Functions
 
-In diesem Dokument wurden nur die Grundarten von Functions angerissen. Es gibt viele weitere und um einiges mehr an parametern welche man den Functions übergeben kann. Für mehr eignet sich die [Dokumentation](https://typst.app/docs).
+In diesem Dokument wurden nur die Grundarten von Functions angerissen. Es gibt viele weitere und um einiges mehr an Parametern welche man den Functions übergeben kann. Für mehr eignet sich die [Dokumentation](https://typst.app/docs).
